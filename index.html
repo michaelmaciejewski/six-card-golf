@@ -89,6 +89,59 @@ main{display:block}
 .rule.compact{margin-top:18px}
 sup.pb{font-size:10px;font-weight:700;color:var(--red);margin-left:2px}
 input,select,textarea{font-size:16px}
+
+/* ---------- online play ---------- */
+.acts .playb{background:linear-gradient(145deg,#12905a,#08432a);color:#fff;border:2px solid var(--gold)}
+.ob{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh);display:grid;gap:12px}
+.orow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.orow>span{min-width:48px;color:var(--mute);font-weight:600;font-size:13px}
+#ocode{flex:1;min-width:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px Inter;letter-spacing:5px;text-transform:uppercase}
+.btn.wide{width:100%;padding:13px;font-size:16px}
+.og{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.og:first-child{border-top:0;padding-top:0}
+.wait{text-align:center;justify-items:center}.gcode{font:800 58px/1 "Playfair Display",Georgia,serif;letter-spacing:12px;color:var(--acc);padding-left:12px}
+.perr{margin:10px 0 0}
+.linkb{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:500;padding:6px}
+.felt{margin-top:8px;background:radial-gradient(120% 90% at 30% 0%,#1f9a5c,#0f6b3d 55%,#08402a);border:2px solid #c8961a;border-radius:22px;padding:12px 12px 16px;color:#f4efdd;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;transition:opacity .15s}
+.felt.busy{opacity:.75;pointer-events:none}
+.who{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:320px;font-weight:700;font-size:14px;margin:2px 0 6px;padding:3px 10px;border-radius:99px}
+.who .M{color:#fff}.who .H{color:#ff8fa0}.who.turn{background:#ffffff1f;box-shadow:0 0 0 2px #ffd54a}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.pg.theirs{max-width:156px;gap:6px}.pg.mine{max-width:272px}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;text-align:center;font-size:12px;font-weight:700;margin-top:4px;color:#ffe9a8}
+.cs.theirs{max-width:156px}.cs.mine{max-width:272px}
+.pc{position:relative;aspect-ratio:5/7;border-radius:10px;background:#fffdf7;color:#14231a;box-shadow:0 2px 0 #0003,0 6px 14px #0003;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.pc.red{color:#c62032}
+.pc b{position:absolute;top:6%;left:9%;font:800 21px/1 "Playfair Display",Georgia,serif}
+.pc b.b2{top:auto;left:auto;bottom:6%;right:9%}
+.pc i{font-style:normal;font-size:36px;line-height:1}
+.pg.theirs .pc{border-radius:7px}.pg.theirs .pc b{font-size:12px}.pg.theirs .pc i{font-size:19px}.pg.theirs .pc b.b2{display:none}
+.mid .pc b{font-size:14px}.mid .pc i{font-size:22px}.mid .pc b.b2{display:none}
+.pc.back{background:repeating-linear-gradient(45deg,#0b4d2d 0 6px,#0e5a35 6px 12px);border:3px solid #e1b64a}
+.pc.back::after{content:"";width:38%;aspect-ratio:1;border-radius:50%;border:2px solid #e1b64a99}
+.pc.ghost{background:transparent;border:2px dashed #ffffff40;box-shadow:none}
+.pc.tap{cursor:pointer;box-shadow:0 0 0 3px #ffd54a,0 6px 16px #0006;animation:tapglow 1.5s ease-in-out infinite}
+.pc.tap:active{transform:scale(.95)}
+@keyframes tapglow{50%{box-shadow:0 0 0 5px #ffd54acc,0 6px 16px #0006}}
+.pc.hl{animation:pop 1s ease-out 1}@keyframes pop{0%{transform:scale(1.18);box-shadow:0 0 0 4px #fff}100%{transform:none}}
+.pc.pair{box-shadow:0 0 0 3px #ffd54a,0 6px 14px #0004}
+.pc.held{transform:rotate(-4deg)}
+.mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:206px;margin:4px 0 8px;text-align:center}
+.mid .lbl{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;opacity:.85;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lastm{font-size:12.5px;opacity:.92;text-align:center;min-height:17px;margin:5px 0 2px;max-width:320px}
+.pbar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:5;margin-top:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 8px 26px #0003;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;line-height:1.35}
+.pbar.go{border:2px solid #c8961a}
+.pbar .btn{white-space:nowrap}
+.hres{width:100%;max-width:340px;background:#00000033;border:1px solid #ffffff2e;border-radius:16px;padding:12px;margin:6px 0 12px;text-align:center}
+.hres .ht{font-size:11px;text-transform:uppercase;letter-spacing:.8px;opacity:.85}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.hs>div{background:#ffffff14;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.hs>div.w{background:#ffffff2b;box-shadow:0 0 0 2px #ffd54a}
+.hs b{font:800 30px/1.1 "Playfair Display",Georgia,serif}.hs small{font-size:11px;opacity:.95;min-height:14px}
+.hres .pen-tag{color:#ffb3bd}
+.hn2{font-size:13px;margin:4px 0 10px;opacity:.95}
+.big2{font:800 28px/1.2 "Playfair Display",Georgia,serif;margin:6px 0}
+.hres .btn{background:#ffd54a;color:#14231a;border-color:#ffd54a}
+@media(max-width:380px){.pg.mine{max-width:250px}.pc i{font-size:30px}.pc b{font-size:17px}}
+@media(min-width:700px){.pg.mine{max-width:330px}.pg.theirs{max-width:200px}.cs.mine{max-width:330px}.cs.theirs{max-width:200px}.mid{max-width:250px}}
 /* actions + lock */
 .acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .acts .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 18px;border-radius:18px;font-size:18px;text-align:left;box-shadow:var(--sh)}
@@ -158,8 +211,10 @@ td.hn{padding-top:10px}td .sc{width:76px;padding:7px}
 const SEED={"1":[[29,21,0],[34,22,0],[14,24,0],[23,14,1],[11,30,0],[17,23,0],[21,4,1],[6,10,1],[22,17,1],[7,13,0],[10,13,0],[16,23,0],[22,0,1],[5,6,1],[12,12,0],[5,12,0],[10,17,1],[16,10,0]],"2":[[8,18,1],[1,3,0],[13,24,0],[8,14,0],[13,14,0],[6,9,0],[16,18,1],[14,11,1],[6,0,0],[2,11,1],[14,16,0],[13,13,1],[10,7,1],[2,2,1],[2,12,0],[12,24,0],[13,16,1],[12,5,1]],"3":[[6,1,1],[13,6,0],[9,10,0],[11,16,0],[3,21,0],[10,11,0],[7,11,1],[1,11,0],[13,6,0],[9,19,0],[11,27,0],[19,12,1],[15,15,0],[10,16,1],[6,8,1],[17,21,1],[19,7,1],[14,9,1]],"4":[[4,8,1],[18,19,1],[21,9,1],[14,18,1],[11,25,0],[24,6,0],[16,19,1],[17,12,0],[16,3,0],[10,15,0],[5,5,1],[7,15,1],[10,1,0],[11,7,1],[19,4,1],[10,9,0],[15,6,0],[0,3,1]],"5":[[9,18,1],[13,12,0],[6,13,0],[10,6,0],[5,10,1],[16,13,0],[3,15,1],[14,4,1],[21,16,0],[1,21,0],[20,7,0],[9,7,0],[31,8,0],[22,11,1],[6,26,0],[11,5,1],[11,22,0],[4,20,0]],"6":[[18,9,1],[14,22,0],[5,5,0],[19,16,1],[13,24,0],[20,7,0],[10,6,1],[5,18,0],[1,5,1],[12,17,0],[18,4,1],[30,13,1],[10,11,0],[8,27,0],[14,13,0],[23,3,1],[13,15,0],[9,24,0]],"7":[[14,12,0],[15,11,1],[10,19,0],[3,13,0],[14,12,0],[6,10,0],[9,11,0],[4,22,0],[1,4,0],[20,3,1],[21,17,1],[10,6,0],[3,5,0],[10,3,1],[0,6,0],[11,17,0],[3,0,0],[11,14,0]],"8":[[12,11,1],[7,5,0],[0,17,0],[16,15,1],[11,23,0],[22,13,1],[8,7,1],[17,5,1],[3,10,0],[5,7,0],[11,4,0],[12,3,0],[3,12,0],[5,17,0],[11,20,1],[8,11,1],[24,12,1],[1,10,0]],"9":[[18,5,1],[14,8,0],[25,19,1],[12,26,0],[13,4,0],[11,8,1],[0,4,0],[14,22,0],[15,13,1],[1,27,0],[6,7,1],[3,14,1],[5,4,0],[23,10,1],[5,17,0],[7,18,0],[3,29,0],[23,6,1]],"10":[[12,11,0],[10,18,0],[17,12,1],[7,17,1],[5,1,0],[22,13,1],[9,8,0],[15,10,1],[19,13,0],[10,6,1],[14,15,1],[7,21,0],[4,12,0],[20,5,1],[15,13,0],[8,18,1],[22,13,0],[8,12,0]],"11":[[33,9,1],[13,8,0],[1,10,1],[12,19,0],[5,7,0],[12,21,0],[10,22,0],[5,7,1],[10,7,1],[13,14,0],[0,8,1],[15,13,1],[17,8,0],[17,21,1],[15,9,0],[11,11,1],[14,3,1],[1,15,0]],"12":[[7,17,0],[6,14,0],[14,6,0],[0,5,1],[10,7,1],[10,7,0],[28,14,1],[5,15,0],[5,5,0],[1,16,0],[15,17,0],[1,5,0],[20,17,1],[9,12,1],[3,14,0],[7,9,0],[3,8,0],[0,0,0]],"13":[[8,13,0],[14,6,1],[9,0,1],[16,6,1],[12,11,0],[4,6,1],[4,17,0],[12,9,1],[16,17,1],[18,12,1],[15,16,0],[10,21,0],[17,10,0],[24,14,1],[5,13,1],[7,0,0],[10,4,0],[6,4,1]],"14":[[6,22,0],[11,8,1],[12,10,0],[22,10,0],[14,0,0],[0,20,0],[8,10,0],[5,8,1],[13,29,0],[9,24,0],[21,8,1],[13,12,1],[0,21,0],[4,9,0],[4,7,0],[3,10,0],[5,14,0],[17,11,1]],"15":[[0,9,0],[24,14,1],[10,20,0],[4,22,0],[4,12,0],[8,7,1],[26,14,1],[1,9,1],[4,1,0],[7,29,0],[3,8,0],[6,0,1],[0,10,0],[22,14,1],[17,8,0],[15,10,1],[8,19,0],[9,5,1]]};
 const NM=['Michael','Hannah'],SU=['♠','♥'];
 let S=null,view='summary',ck=null;
+var PG={code:'',key:'',seat:-1,g:null,list:null,busy:false,t:null,pick:{seat:0,holes:18}};
+try{const x=JSON.parse(localStorage.getItem('golf6game')||'null');if(x&&x.code){PG.code=x.code;PG.key=x.key;PG.seat=x.seat;PG.pick.seat=x.seat>=0?x.seat:0}}catch(e){}
 try{S=JSON.parse(localStorage.getItem('golf6v2'))}catch(e){}
-if(!S||!S.rounds)S={pen:5,rounds:JSON.parse(JSON.stringify(SEED))};if(S.mode!=='double')S.mode='add';
+if(!S||!S.rounds)S={pen:5,rounds:JSON.parse(JSON.stringify(SEED))};if(S.mode!=='double')S.mode='add';if(!S.on||typeof S.on!=='object')S.on={};Object.keys(S.on).forEach(k=>{if(typeof S.on[k]!=='object')S.on[k]={code:String(S.on[k]),done:false}});
 const local=()=>{try{localStorage.setItem('golf6v2',JSON.stringify(S))}catch(e){}};
 let save=()=>{local()};
 const $=s=>document.querySelector(s);
@@ -169,19 +224,19 @@ const penLbl=()=>S.mode==='double'?'score ×2':'+'+S.pen+' pts';
 const penLong=()=>S.mode==='double'?'doubles that player’s hole score':'adds '+S.pen+' pts to that player’s hole score';
 function rnd(n,pen=S.pen){const r={f:[0,0],b:[0,0],won:[0,0],pen:[0,0],pp:[0,0],filled:0};
 S.rounds[n].forEach((h,i)=>{if(h){if(h[0]!=null)r.filled++;if(h[1]!=null)r.filled++}const c=hole(h,pen);if(!c.done)return;const k=i<9?'f':'b';r[k][0]+=c.t[0];r[k][1]+=c.t[1];if(c.w>=0)r.won[c.w]++;if(c.p>=0){r.pen[c.p]++;r.pp[c.p]+=c.ex}});
-r.t=[r.f[0]+r.b[0],r.f[1]+r.b[1]];r.st=r.filled==0?'Not Started':r.filled<36?'In Progress':'Completed';return r}
+r.t=[r.f[0]+r.b[0],r.f[1]+r.b[1]];const od=S.on&&S.on[n]&&S.on[n].done;r.st=r.filled==0?'Not Started':(r.filled<36&&!od)?'In Progress':'Completed';r.full=r.filled>=36;return r}
 function series(pen=S.pen){const s={t:[0,0],won:[0,0],pen:[0,0],pp:[0,0],rw:[0,0],tie:0,best:[999,999],done:0};
 keys().forEach(n=>{const r=rnd(n,pen);for(let p=0;p<2;p++){s.t[p]+=r.t[p];s.won[p]+=r.won[p];s.pen[p]+=r.pen[p];s.pp[p]+=r.pp[p]}
-if(r.st=='Completed'){s.done++;if(r.t[0]<r.t[1])s.rw[0]++;else if(r.t[1]<r.t[0])s.rw[1]++;else s.tie++;for(let p=0;p<2;p++)s.best[p]=Math.min(s.best[p],r.t[p])}});return s}
+if(r.st=='Completed'){s.done++;if(r.t[0]<r.t[1])s.rw[0]++;else if(r.t[1]<r.t[0])s.rw[1]++;else s.tie++;if(r.full)for(let p=0;p<2;p++)s.best[p]=Math.min(s.best[p],r.t[p])}});return s}
 const lead=t=>t[0]<t[1]?`${NM[0]} −${t[1]-t[0]}`:t[1]<t[0]?`${NM[1]} −${t[0]-t[1]}`:'TIE';
 const stc=s=>`<span class="chip ${s=='Completed'?'c':s=='In Progress'?'p':''}">${s}</span>`;
 function summary(){const s=series(),L=s.t[0]==s.t[1]?-1:s.t[0]<s.t[1]?0:1;
 const pc=p=>`<div class="card ${L==p?'lead':''}"><span class="c ${p?'H':'M'}">${SU[p]}</span><span class="lbl">${NM[p]}${L==p?' 🏆':''}</span><div class="big ${p?'H':'M'}">${s.t[p]}</div><div class="sub">cumulative pts</div></div>`;
-let rows=keys().map(n=>{const r=rnd(n);return`<tr class="go" data-r="${n}"><td><b><span class="hm">Round </span>${n}</b>${r.st==='Completed'?'':' <span class="chip p">live</span>'}</td><td class="n ${r.filled&&r.t[0]<r.t[1]?'win':''}">${r.t[0]}</td><td class="n ${r.filled&&r.t[1]<r.t[0]?'win':''}">${r.t[1]}</td><td>${r.filled?lead(r.t):'—'}</td><td class="hm">${stc(r.st)}</td><td class="n hm">${r.pen[0]} / ${r.pen[1]}</td><td class="n hm">${r.won[0]} / ${r.won[1]}</td></tr>`}).join('');
+let rows=keys().map(n=>{const r=rnd(n);return`<tr class="go" data-r="${n}"><td><b><span class="hm">Round </span>${n}</b>${isOn(n)?' <span class="chip c">🎮</span>':''}${r.st==='Completed'?'':' <span class="chip p">live</span>'}</td><td class="n ${r.filled&&r.t[0]<r.t[1]?'win':''}">${r.t[0]}</td><td class="n ${r.filled&&r.t[1]<r.t[0]?'win':''}">${r.t[1]}</td><td>${r.filled?lead(r.t):'—'}</td><td class="hm">${stc(r.st)}</td><td class="n hm">${r.pen[0]} / ${r.pen[1]}</td><td class="n hm">${r.won[0]} / ${r.won[1]}</td></tr>`}).join('');
 const win=(a,b,l)=>a<b?`${NM[0]} (${l})`:b<a?`${NM[1]} (${l})`:'Even';
-const ip=keys().filter(n=>rnd(n).st!=='Completed');
-return`<section class="panel acts" style="margin-top:6px">${ip.map(n=>`<button class="btn go2" data-r="${n}">▶ Continue Round ${n}<small>${S.rounds[n].filter(h=>h&&h[0]!=null&&h[1]!=null).length} of 18 holes scored</small></button>`).join('')}<button class="btn new" id="nw">＋ New Scorecard<small>Start Round ${Math.max(0,...keys())+1}</small></button></section>
-<section class="panel"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Series Leader</h2><span class="mute">${s.done} rounds completed · ${s.done*18} holes</span></div>
+const ip=keys().filter(n=>!isOn(n)&&rnd(n).st!=='Completed');
+return`<section class="panel acts" style="margin-top:6px">${ip.map(n=>`<button class="btn go2" data-r="${n}">▶ Continue Round ${n}<small>${S.rounds[n].filter(h=>h&&h[0]!=null&&h[1]!=null).length} of 18 holes scored</small></button>`).join('')}<button class="btn new" id="nw">＋ New Scorecard<small>Start Round ${Math.max(0,...keys())+1}</small></button><button class="btn playb" data-goplay>🎮 Play Online<small>${PG.code?'Resume game '+PG.code:'Two phones, one game'}</small></button></section>
+<section class="panel"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Series Leader</h2><span class="mute">${s.done} rounds completed · ${keys().reduce((a,n)=>a+S.rounds[n].filter(h=>h&&h[0]!=null&&h[1]!=null).length,0)} holes</span></div>
 <div class="hero"><div class="card ${L<0?'lead':''}"><span class="c">♦</span><span class="lbl">Leader</span><div class="big ser" style="font-size:26px;margin-top:16px">${L<0?'Tied':NM[L]+' 🏆'}</div><div class="sub">${L<0?'':'by '+Math.abs(s.t[0]-s.t[1])+' pts'}</div></div>${pc(0)}${pc(1)}
 <div class="card"><span class="c">♣</span><span class="lbl">Penalties</span><div class="big" style="font-size:28px">${s.pen[0]} – ${s.pen[1]}</div><div class="sub">penalty: ${penLbl()}<br>${NM[0]} – ${NM[1]}</div></div></div></section>
 ${ruleCard()}
@@ -193,8 +248,9 @@ ${ruleCard()}
 <tr><td>Penalties<span class="hm"> (pts added)</span></td><td class="n">${s.pen[0]} (+${s.pp[0]})</td><td class="n">${s.pen[1]} (+${s.pp[1]})</td><td class="hm">${s.pp[0]==s.pp[1]?'Even':NM[s.pp[0]<s.pp[1]?0:1]+' (fewer pts)'}</td></tr>
 <tr><td>Rounds won</td><td class="n">${s.rw[0]}</td><td class="n">${s.rw[1]}</td><td class="hm">${win(s.rw[1],s.rw[0],'more')}${s.tie?' · '+s.tie+' tied':''}</td></tr></table></div></section>`}
 let editing=null;
-const locked=n=>rnd(n).st==='Completed'&&editing!==n;
-function go(v){view=v;if(typeof v==='number'&&S.rounds[v]&&rnd(v).st!=='Completed')editing=v;else if(v!==editing)editing=null;render();scrollTo(0,0)}
+const isOn=n=>!!(S.on&&S.on[n]);
+const locked=n=>isOn(n)||(rnd(n).st==='Completed'&&editing!==n);
+function go(v){if(view==='play'&&v!=='play')clearTimeout(PG.t);view=v;if(typeof v==='number'&&S.rounds[v]&&!isOn(v)&&rnd(v).st!=='Completed')editing=v;else if(v!==editing)editing=null;render();scrollTo(0,0);if(v==='play'){PG.list=null;pTick()}}
 function ruleCard(compact){const d=S.mode==='double';
 return`<section class="panel rule${compact?' compact':''}"><div class="rh"><h2>⚑ Penalty Rule</h2><span class="mute">Out-first player who doesn’t win the hole: ${penLong()}</span></div>
 <div class="rc"><div class="seg big" role="radiogroup" aria-label="Penalty type"><button data-mode="add" class="of ${d?'':'on'}" role="radio" aria-checked="${!d}">＋ Add points</button><button data-mode="double" class="of ${d?'on':''}" role="radio" aria-checked="${d}">× Double score</button></div>
@@ -206,7 +262,7 @@ let t='';for(let i=0;i<9;i++)t+=row(i);t+=sub('Front 9','f');for(let i=9;i<18;i+
 const ks=keys(),ix=ks.indexOf(n);
 return`<div class="nav"><button id="bk">← Series</button><div><button data-r="${ks[ix-1]}" ${ix?'':'disabled'} aria-label="Previous round">‹</button><b>Round ${n}</b><button data-r="${ks[ix+1]}" ${ix<ks.length-1?'':'disabled'} aria-label="Next round">›</button></div></div><div id="stt" class="stt"></div>
 <div class="live"><div class="lp"><span class="M">♠ ${NM[0]}</span><b id="lv0"></b></div><div class="lp"><span class="H">♥ ${NM[1]}</span><b id="lv1"></b></div></div>
-${L?`<div class="lockb">🔒 <div><b>This round is complete and locked.</b><br><span class="mute">Past scores can only be changed in the Google Sheet (“Golf App Data” tab) — the app picks up the change automatically.</span></div></div>`:`<p class="mute" style="margin:0 0 10px">Enter card points per player, then tap ♠ or ♥ for who went out first. Penalties apply automatically. <b id="hint"></b></p>`}
+${L&&isOn(n)?`<div class="lockb">🎮 <div><b>Played online (game ${escH(S.on[n].code)}).</b><br><span class="mute">${rnd(n).st==='Completed'?'Scores came straight from the game.':'This game is still being played — holes appear here as they finish.'} Past scores can only be changed in the Google Sheet.</span></div></div>`:L?`<div class="lockb">🔒 <div><b>This round is complete and locked.</b><br><span class="mute">Past scores can only be changed in the Google Sheet (“Golf App Data” tab) — the app picks up the change automatically.</span></div></div>`:`<p class="mute" style="margin:0 0 10px">Enter card points per player, then tap ♠ or ♥ for who went out first. Penalties apply automatically. <b id="hint"></b></p>`}
 <div class="tw"><table><tr><th>#</th><th><span class="M">♠</span> <span class="hm">${NM[0]}</span></th><th><span class="H">♥</span> <span class="hm">${NM[1]}</span></th><th>Out</th><th class="n"><span class="M">♠</span> net</th><th class="n"><span class="H">♥</span> net</th><th class="hm">Outcome</th></tr>${t}</table></div>
 <div class="row" style="margin-top:14px"><span id="pl" class="mute"></span>${L?'':'<button id="dl">Delete this round</button>'}</div>${ruleCard(true)}`}
 function paint(n){const hs=S.rounds[n],r=rnd(n);
@@ -216,7 +272,7 @@ document.querySelectorAll(`.of[data-i="${i}"]`).forEach(b=>b.classList.toggle('o
 [['f',r.f],['b',r.b],['t',r.t]].forEach(([k,v])=>{$('#'+k+'0').textContent=v[0];$('#'+k+'1').textContent=v[1];$('#'+k+'d').textContent=r.filled?lead(v):''});
 const hn=$('#hint');if(hn)hn.textContent=r.st==='Completed'?'All 18 holes are in — check them now, this round locks when you leave it.':'';$('#lv0').textContent=r.t[0];$('#lv1').textContent=r.t[1];$('#stt').innerHTML=stc(r.st)+(r.filled?` <b>${lead(r.t)}</b>`:'');
 $('#pl').textContent=`Penalties: ${NM[0]} ${r.pen[0]} (+${r.pp[0]} pts) · ${NM[1]} ${r.pen[1]} (+${r.pp[1]} pts) · Holes won ${r.won[0]}–${r.won[1]}`}
-function render(){ck=null;const m=$('#main');if(view=='summary'){m.innerHTML=summary()}else{m.innerHTML=roundView(view);paint(view)}}
+function render(){ck=null;const m=$('#main');if(view=='summary'){m.innerHTML=summary()}else if(view==='play'){m.innerHTML=playView()}else if(!S.rounds[view]){view='summary';m.innerHTML=summary()}else{m.innerHTML=roundView(view);paint(view)}}
 const main=$('#main');
 main.addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('sc')||locked(view))return;const n=view,i=+t.dataset.i,p=+t.dataset.p;const h=S.rounds[n][i]||(S.rounds[n][i]=[null,null,null]);h[p]=t.value===''?null:Math.max(0,Math.floor(+t.value));save();paint(n)});
 main.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.classList.contains('sc'))return;e.preventDefault();const a=[...document.querySelectorAll('.sc')],i=a.indexOf(e.target);(a[i+1]||e.target).focus()});
@@ -350,17 +406,19 @@ function drawChip(){if(!gs.url)return pill('warn','Connect Sheet','Tap to connec
  if(gsState==='ok')return pill('ok','Synced '+ago(gsLast).replace(' ago',''),'In sync with your Google Sheet. Last checked '+ago(gsLast)+'.');
  pill('busy','Connecting…')}
 save=()=>{local();if(!gs.url)return;dirty++;st.set(DTK,String(dirty));drawChip();clearTimeout(saveT);saveT=setTimeout(gsPush,1000)};
-function rowsOut(){const out=[];keys().forEach(n=>{for(let i=0;i<18;i++){const h=S.rounds[n][i],c=hole(h,S.pen),v=x=>x==null?'':x;
+function rowsOut(){const out=[];keys().filter(n=>!isOn(n)).forEach(n=>{for(let i=0;i<18;i++){const h=S.rounds[n][i],c=hole(h,S.pen),v=x=>x==null?'':x;
  out.push([n,i+1,v(h&&h[0]),v(h&&h[1]),h&&h[2]!=null?NM[h[2]]:'',c.done?(c.w<0?'Tie':NM[c.w]):'',c.done&&c.p>=0?NM[c.p]:'',S.pen,c.done?c.t[0]:'',c.done?c.t[1]:'','',MODE_TXT[S.mode]])}});
  S.del.filter(n=>!S.rounds[n]).forEach(n=>{for(let i=0;i<18;i++)out.push([n,i+1,'','','','','','','','','yes',''])});return out}
 const rkey=r=>String(r[0]).trim()+'|'+String(r[1]).trim();
-function sheetState(v){const H=(v[0]||[]).map(String),ix=k=>H.indexOf(k),R={},D=[],sk=new Set();let pen=null,mode=null;
+function sheetState(v){const H=(v[0]||[]).map(String),ix=k=>H.indexOf(k),R={},D=[],sk=new Set(),on={};let pen=null,mode=null,pen2=null,mode2=null;
  v.slice(1).forEach(x=>{const n=parseInt(x[ix('Round')]),i=parseInt(x[ix('Hole')]);if(!n||!i||i>18)return;sk.add(n+'|'+i);
   if(String(x[ix('Deleted')]||'').trim().toLowerCase()==='yes'){if(!D.includes(n))D.push(n);return}
   R[n]=R[n]||Array(18).fill(null);const m=num(x[ix('Michael')]),h=num(x[ix('Hannah')]),of=String(x[ix('Out First')]||'').trim(),o=of===NM[0]?0:of===NM[1]?1:null;
-  if(m!=null||h!=null||o!=null)R[n][i-1]=[m,h,o];if(pen==null&&ix('Penalty Pts')>=0)pen=num(x[ix('Penalty Pts')]);if(mode==null&&ix('Penalty Mode')>=0){const t=String(x[ix('Penalty Mode')]||'').trim();if(t)mode=/double/i.test(t)?'double':'add'}});
- return{R,D:D.filter(n=>!R[n]),pen,mode,sk}}
-const sig=(R,D,p,md)=>JSON.stringify([p,md,Object.keys(R).map(Number).sort((a,b)=>a-b).map(n=>[n,R[n].map(h=>h&&(h[0]!=null||h[1]!=null||h[2]!=null)?h:null)]),[...D].sort((a,b)=>a-b)]);
+  if(m!=null||h!=null||o!=null)R[n][i-1]=[m,h,o];const src=ix('Source')>=0?String(x[ix('Source')]||'').trim():'';if(/^online/i.test(src)){const w=src.split(/\s+/);on[n]={code:w[1]||'game',done:/\bdone\b/i.test(src)}}
+  const pv=ix('Penalty Pts')>=0?num(x[ix('Penalty Pts')]):null,mt=ix('Penalty Mode')>=0?String(x[ix('Penalty Mode')]||'').trim():'',mv=mt?(/double/i.test(mt)?'double':'add'):null;
+  if(!src){if(pen==null&&pv!=null)pen=pv;if(mode==null&&mv)mode=mv}else{if(pen2==null&&pv!=null)pen2=pv;if(mode2==null&&mv)mode2=mv}});
+ return{R,D:D.filter(n=>!R[n]),pen:pen!=null?pen:pen2,mode:mode||mode2,sk,on}}
+const sig=(R,D,p,md,on)=>JSON.stringify([p,md,Object.keys(on||{}).sort().map(k=>[k,on[k]&&on[k].done]),Object.keys(R).map(Number).sort((a,b)=>a-b).map(n=>[n,R[n].map(h=>h&&(h[0]!=null||h[1]!=null||h[2]!=null)?h:null)]),[...D].sort((a,b)=>a-b)]);
 function useJsonp(){gsMode='jsonp'}
 async function gsJson(r){let j;try{j=await r.json()}catch(e){throw new Error('unexpected reply. Deploy the script as a web app that Anyone can access')}if(!j.ok)throw new Error(j.error||'rejected');return j}
 function jsonp(url,ms){return new Promise((res,rej)=>{const cb='__gs'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),sc=document.createElement('script');let done=false;
@@ -384,14 +442,14 @@ function formPost(body){return new Promise((res,rej)=>{const n='gsF'+Date.now().
  setTimeout(()=>{if(!sent){sent=true;fm.submit()}},300)})}
 async function gsSend(body){try{const j=await gsJson(await fetch(gs.url,{method:'POST',body:JSON.stringify(body)}));gsMode='fetch';return j}catch(e){if(!(e instanceof TypeError))throw e}return formPost(body)}
 const gsValues=async()=>(await gsGet('token='+encodeURIComponent(gs.token)+'&t='+Date.now())).values||[];
-function adopt(x){S.rounds=x.R;S.del=x.D;if(x.pen!=null)S.pen=x.pen;if(x.mode)S.mode=x.mode;local();if(view!=='summary'&&!S.rounds[view])view='summary';
+function adopt(x){S.rounds=x.R;S.del=x.D;S.on=x.on||{};if(x.pen!=null)S.pen=x.pen;if(x.mode)S.mode=x.mode;local();if(view==='play'){renderPlay();return}if(view!=='summary'&&!S.rounds[view])view='summary';
  const ae=document.activeElement,fi=ae&&ae.classList&&ae.classList.contains('sc')?[ae.dataset.i,ae.dataset.p]:null;render();
  if(fi){const e=document.querySelector(`.sc[data-i="${fi[0]}"][data-p="${fi[1]}"]`);if(e)e.focus()}}
 async function gsRead(d0,afterPush){const x=sheetState(await gsValues()),out=rowsOut(),lk=out.map(rkey);
  if(afterPush){const miss=lk.filter(k=>!x.sk.has(k)&&!known.has(k)).length;if(miss)throw new Error(miss+' hole row'+(miss>1?'s':'')+' did not reach the sheet')}
  const gone=new Set(lk.filter(k=>!x.sk.has(k)&&known.has(k)).map(k=>k.split('|')[0])).size;
  known=x.sk;st.set(KNK,JSON.stringify([...known]));
- const changed=x.sk.size>0&&sig(x.R,x.D,x.pen==null?S.pen:x.pen,x.mode||S.mode)!==sig(S.rounds,S.del.filter(n=>!S.rounds[n]),S.pen,S.mode);
+ const changed=x.sk.size>0&&sig(x.R,x.D,x.pen==null?S.pen:x.pen,x.mode||S.mode,x.on)!==sig(S.rounds,S.del.filter(n=>!S.rounds[n]),S.pen,S.mode,S.on);
  if(changed&&dirty===d0){adopt(x);msg(gone?'Rows deleted in the Google Sheet were removed here too.':afterPush?'':'Loaded the latest scores from your Google Sheet.','ok')}
  return changed}
 async function gsPush(){if(!gs.url||gsState==='choose'||pushing)return;pushing=true;gsState='syncing';drawChip();const d0=dirty;
@@ -435,4 +493,152 @@ addEventListener('online',()=>{if(gsState==='error')gsPush()});
 addEventListener('beforeunload',e=>{if(gs.url&&dirty>0){gsPush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsTick()});addEventListener('focus',gsTick);setInterval(gsTick,45000);setInterval(()=>{if(gsState==='ok'&&!dirty)drawChip()},30000);
 drawChip();if(gs.url){if(dirty>0)gsPush();else gsAutoLoad()}
+/* ---------- 🎮 Online play: two phones, one game (server: Apps Script) ---------- */
+const OLD_GAS='Online play needs the updated Apps Script: paste the new Code.gs into Apps Script and deploy a New version.';
+const SUITC={S:'♠',H:'♥',D:'♦',C:'♣'};
+const cName=c=>(c[0]==='T'?'10':c[0])+SUITC[c[1]];
+const cVal=c=>{const r=c[0];return r==='K'?0:r==='A'?1:'TJQ'.includes(r)?10:+r};
+function escH(t){return String(t==null?'':t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
+function pcard(c,up,cls,attrs){
+  if(!up||!c)return`<div class="pc back ${cls||''}" ${attrs||''}></div>`;
+  const r=c[0]==='T'?'10':c[0],red=c[1]==='H'||c[1]==='D';
+  return`<div class="pc${red?' red':''} ${cls||''}" ${attrs||''} aria-label="${cName(c)}"><b>${r}</b><i>${SUITC[c[1]]}</i><b class="b2">${r}</b></div>`}
+function pSave(){try{PG.code?localStorage.setItem('golf6game',JSON.stringify({code:PG.code,key:PG.key,seat:PG.seat})):localStorage.removeItem('golf6game')}catch(e){}}
+function pForget(){clearTimeout(PG.t);Object.assign(PG,{code:'',key:'',seat:-1,g:null,list:null,busy:false});pSave();document.title='Six-Card Golf'}
+async function gReq(params){
+  if(!gs.url)throw new Error('Connect your Google Sheet first (top-right button).');
+  const qs=Object.entries(Object.assign({token:gs.token},params)).map(([k,v])=>k+'='+encodeURIComponent(v==null?'':v)).join('&')+'&t='+Date.now();
+  const j=await gsGet(qs);
+  if(!('game' in j)&&!('games' in j)&&!j.same)throw new Error(OLD_GAS);
+  return j}
+function setErr(m){const el=$('#perr');if(el)el.innerHTML=m?`<div class="lockb perr">⚠️ <div>${escH(m)}</div></div>`:''}
+function gTotals(g){const t=[0,0];(g.results||[]).forEach(r=>{const c=hole([r.s[0],r.s[1],r.out],S.pen);t[0]+=c.t[0];t[1]+=c.t[1]});return t}
+function applyGame(g){
+  if(!g)return;if(PG.g&&PG.g.code===g.code&&g.v<PG.g.v)return;
+  const prev=PG.g&&PG.g.code===g.code?PG.g:null;PG.g=g;if(g.me>=0&&PG.seat!==g.me){PG.seat=g.me;pSave()}
+  const done=g.phase==='holeover'||g.phase==='gameover';
+  if(done&&(!prev||prev.phase!==g.phase||prev.hole!==g.hole))setTimeout(()=>{if(!dirty&&!pushing)gsAutoLoad()},1500);
+  const myTurn=x=>x&&((x.phase==='play'&&x.turn===x.me)||(x.phase==='flip'&&x.flips[x.me]<2));
+  if(myTurn(g)&&!myTurn(prev)&&prev){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+  document.title=(myTurn(g)?'● Your turn · ':'')+'Six-Card Golf';
+  renderPlay()}
+function renderPlay(){
+  if(view!=='play')return;
+  const ae=document.activeElement;
+  if(!PG.code&&ae&&ae.id==='ocode'){const el=$('#olist');if(el)el.innerHTML=listHtml();return}
+  const y=scrollY;$('#main').innerHTML=playView();scrollTo(0,y)}
+function pSchedule(ms){clearTimeout(PG.t);PG.t=setTimeout(pTick,ms)}
+async function pTick(){
+  clearTimeout(PG.t);if(view!=='play')return;
+  if(document.hidden){pSchedule(4000);return}
+  try{
+    if(!PG.code){const j=await gReq({action:'g_list'});PG.list=j.games||[];if(view==='play'&&!PG.code){const el=$('#olist');if(el)el.innerHTML=listHtml();setErr('')}pSchedule(4000);return}
+    if(!PG.busy){const code=PG.code,j=await gReq({action:'g_state',code,key:PG.key,v:PG.g&&PG.g.code===code?PG.g.v:''});if(code===PG.code&&!j.same)applyGame(j.game);setErr('')}
+    const g=PG.g;pSchedule(!g?2000:g.phase==='gameover'||g.phase==='ended'?10000:g.phase==='lobby'?2000:(g.phase==='play'&&g.turn===g.me&&!g.drawn)?2500:1200);
+  }catch(e){
+    if(/game not found/i.test(e.message)&&PG.code){pForget();renderPlay();setErr('That game has expired or was removed.');pSchedule(1500);return}
+    if(!PG.g&&PG.code&&view==='play')renderPlay();
+    setErr(e.message);pSchedule(5000)}}
+async function pAct(action,extra){
+  if(PG.busy)return;PG.busy=true;const tb=$('.felt');if(tb)tb.classList.add('busy');
+  try{const j=await gReq(Object.assign({action,code:PG.code,key:PG.key},extra||{}));applyGame(j.game);setErr('')}
+  catch(e){if(tb)tb.classList.remove('busy');setErr(e.message);if(/wait for your turn|not the time|already|finished|first/i.test(e.message))pTick()}
+  finally{PG.busy=false;const t2=$('.felt');if(t2)t2.classList.remove('busy')}}
+async function pCreate(){
+  if(PG.busy)return;PG.busy=true;
+  try{const j=await gReq({action:'g_create',seat:PG.pick.seat,holes:PG.pick.holes});PG.code=j.game.code;PG.key=j.key;PG.seat=j.seat;PG.g=null;pSave();applyGame(j.game);pSchedule(2000)}
+  catch(e){setErr(e.message)}finally{PG.busy=false}}
+async function pJoin(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(code.length!==4){setErr('Enter the 4-letter game code.');return}
+  if(PG.busy)return;PG.busy=true;
+  try{const j=await gReq({action:'g_join',code,key:PG.code===code?PG.key:''});PG.code=code;PG.key=j.key||PG.key;PG.seat=j.seat!=null?j.seat:j.game.me;PG.g=null;pSave();applyGame(j.game);pSchedule(1200)}
+  catch(e){setErr(e.message)}finally{PG.busy=false}}
+function listHtml(){
+  if(PG.list==null)return'<p class="mute" style="margin:0">Looking for open games…</p>';
+  if(!PG.list.length)return'<p class="mute" style="margin:0">No open games right now. When the other player creates one, it shows up here.</p>';
+  return PG.list.map(x=>`<div class="og"><div><b>${escH(x.host)} is waiting</b><br><span class="mute">${x.holes} holes · code ${escH(x.code)} · you’d play as ${escH(x.open)}</span></div><button class="btn" data-g="join" data-v="${escH(x.code)}">Join</button></div>`).join('')}
+function lobbyView(){const pk=PG.pick;
+  return`<div class="nav"><button data-home>← Scorecard</button><div><b>🎮 Play Online</b></div></div>
+<p class="mute" style="margin:10px 0 0">Each player opens this page on their own phone. One creates a game, the other joins. Every finished hole goes straight into the scorecard.</p>
+<div id="perr"></div>
+<section class="panel"><h2>Start a game</h2><div class="ob">
+<div class="orow"><span>I am</span><div class="seg big">${[0,1].map(p=>`<button class="of${pk.seat===p?' on':''}" data-g="pickseat" data-v="${p}">${SU[p]} ${NM[p]}</button>`).join('')}</div></div>
+<div class="orow"><span>Holes</span><div class="seg big">${[9,18].map(h=>`<button class="of${pk.holes===h?' on':''}" data-g="pickholes" data-v="${h}">${h} holes</button>`).join('')}</div></div>
+<button class="btn wide" data-g="create">Create game</button></div></section>
+<section class="panel"><h2>Join a game</h2><div class="ob"><div id="olist">${listHtml()}</div>
+<div class="orow"><input id="ocode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Game code"><button class="btn" data-g="joincode">Join</button></div></div></section>`}
+function waitView(g){const op=1-g.me;
+  return`<div class="nav"><button data-home>← Scorecard</button><div><b>Game ${g.code}</b></div></div><div id="perr"></div>
+<section class="panel"><div class="ob wait"><div class="gcode">${g.code}</div><p style="margin:0">Waiting for <b>${SU[op]} ${NM[op]}</b> to join…</p>
+<p class="mute" style="margin:0">On the other phone: open this page → <b>🎮 Play Online</b> → tap <b>Join</b> next to this game. Or send them the invite link.</p>
+<div class="row" style="justify-content:center"><button class="btn" data-g="invite">Copy invite link</button><button data-g="end">Cancel game</button></div></div></section>`}
+function colPair(h,i){const k=i%3,a=h[k].c,b=h[k+3].c;return a&&b&&a[0]===b[0]}
+function colScore(h,k){const a=h[k].c,b=h[k+3].c;if(!a||!b)return'';return a[0]===b[0]?'0 · pair':String(cVal(a)+cVal(b))}
+function playView(){
+  if(!PG.code)return lobbyView();
+  const g=PG.g;
+  if(!g)return`<div class="nav"><button data-home>← Scorecard</button><div><b>Game ${escH(PG.code)}</b></div></div><div id="perr"></div><section class="panel"><div class="ob"><p class="mute" style="margin:0">Loading game ${escH(PG.code)}…</p><button data-g="forget">Leave this game</button></div></section>`;
+  if(g.phase==='lobby')return waitView(g);
+  const me=g.me,op=1-me,tot=gTotals(g),over=g.phase==='holeover'||g.phase==='gameover',ended=g.phase==='ended';
+  const myTurn=g.phase==='play'&&g.turn===me;
+  let mine=null;if(g.phase==='flip'&&g.flips[me]<2)mine='flip';else if(myTurn&&g.drawn)mine='swap';else if(myTurn&&g.mustFlip)mine='reveal';
+  const canDraw=myTurn&&!g.drawn&&!g.mustFlip,canToss=myTurn&&g.drawn&&g.drawn.from==='deck';
+  const L=g.last||{},hl=L.p===op&&L.i!=null&&!over?L.i:-1;
+  const grid=(p,big)=>{const h=g.hands[p];return`<div class="pg ${big?'mine':'theirs'}">${h.map((x,i)=>{const tap=p===me&&mine&&(mine==='swap'||!x.up);
+    return pcard(x.c,x.up,(tap?'tap ':'')+(p===op&&i===hl?'hl ':'')+(over&&colPair(h,i)?'pair':''),tap?`data-g="${mine}" data-v="${i}" role="button" tabindex="0"`:'')}).join('')}</div>${over?`<div class="cs ${big?'mine':'theirs'}">${[0,1,2].map(k=>`<span>${colScore(h,k)}</span>`).join('')}</div>`:''}`};
+  const who=(p)=>{const t=g.phase==='play'&&g.turn===p,isMe=p===me;
+    return`<div class="who${t?' turn':''}"><span><span class="${p?'H':'M'}">${SU[p]}</span> ${isMe?'You':NM[p]}${g.out===p&&!over?' <span class="chip p">out</span>':''}</span><span>${tot[p]} pt${tot[p]===1?'':'s'}</span></div>`};
+  let prompt='',pbtn='';
+  if(ended)prompt=escH(L.t||'Game ended.');
+  else if(over){}
+  else if(g.phase==='flip')prompt=g.flips[me]<2?`Flip ${2-g.flips[me]} of your cards to start hole ${g.hole}.`:`Waiting for ${NM[op]} to flip…`;
+  else if(myTurn){const last=g.out===op?'<b>Last turn!</b> ':'';
+    if(g.mustFlip)prompt=last+'Now flip one of your face-down cards.';
+    else if(g.drawn&&g.drawn.from==='deck'){prompt=last+`You drew the <b>${cName(g.drawn.c)}</b>. Tap one of your cards to swap it in, or throw it away.`;pbtn='<button class="btn" data-g="toss">Throw away</button>'}
+    else if(g.drawn)prompt=last+`Tap one of your cards to swap in the <b>${cName(g.drawn.c)}</b>.`;
+    else prompt=last+(g.top?`Your turn: draw from the deck or take the <b>${cName(g.top)}</b>.`:'Your turn: draw from the deck.')}
+  else prompt=(g.out===me?`You’re out! ${NM[op]} gets one last turn…`:`${NM[op]}’s turn…`)+(g.drawn&&g.drawn.from==='discard'?` (took the ${cName(g.drawn.c)})`:g.drawn?' (drew from the deck)':'');
+  let res='';
+  if(over||ended){const r=g.results[g.results.length-1];
+    if(over&&r){const c=hole([r.s[0],r.s[1],r.out],S.pen),pb=S.mode==='double'?'×2':'+'+S.pen;
+      res=`<div class="hres"><div class="ht">Hole ${r.h} of ${g.holes}</div><div class="hs">${[me,op].map(p=>`<div class="${c.w===p?'w':''}"><span>${p===me?'You':NM[p]}</span><b>${c.t[p]}</b><small>${c.p===p?`<span class="pen-tag">${pb} penalty</span> · went out first, didn’t win`:c.w===p?'wins the hole':c.w<0?'tie':''}</small></div>`).join('')}</div>
+<p class="hn2">${r.out!=null?`${r.out===me?'You':NM[r.out]} went out first.`:''} Running total: You ${tot[me]} · ${NM[op]} ${tot[op]}</p>
+${g.phase==='holeover'?`<button class="btn wide" data-g="next">Deal hole ${g.hole+1}</button>`:''}</div>`}
+    if(g.phase==='gameover'||ended){const lead=tot[me]===tot[op]?'It’s a tie!':tot[me]<tot[op]?'🏆 You win!':`🏆 ${NM[op]} wins!`,sv=g.round?(S.rounds[g.round]?`<button class="btn" data-g="viewround" data-v="${g.round}">View Round ${g.round}</button>`:`<span class="mute">Saved to the scorecard as Round ${g.round}.</span>`):'';
+      res+=`<div class="hres fin2"><div class="ht">${ended?'Game ended':'Final'} · ${g.results.length} hole${g.results.length===1?'':'s'}</div><div class="big2">${g.results.length?lead:'No holes finished.'}</div><p class="hn2">You ${tot[me]} · ${NM[op]} ${tot[op]}</p><div class="row" style="justify-content:center">${sv}<button class="btn" data-g="forget">New game</button></div></div>`}}
+  const mid=over||ended?'':`<div class="mid">
+<div class="pile"><span class="lbl">Deck · ${g.deck}</span>${pcard(null,false,canDraw?'tap':'',canDraw?'data-g="draw" data-v="deck" role="button" tabindex="0"':'')}</div>
+<div class="pile"><span class="lbl">Discard</span>${g.top?pcard(g.top,true,(canDraw||canToss)?'tap':'',canDraw?'data-g="draw" data-v="discard" role="button" tabindex="0"':canToss?'data-g="toss" role="button" tabindex="0"':''):'<div class="pc ghost"></div>'}</div>
+<div class="pile"><span class="lbl">${g.drawn?(g.turn===me?'Drawn':NM[g.turn]):'&nbsp;'}</span>${g.drawn?pcard(g.drawn.c,!!g.drawn.c,'held',''):'<div class="pc ghost"></div>'}</div></div>`;
+  const lastLine=!over&&!ended&&L.t&&L.p!==me?`<div class="lastm">${escH(L.t)}</div>`:'<div class="lastm"></div>';
+  return`<div class="nav"><button data-home>← Scorecard</button><div><b>Hole ${g.hole} of ${g.holes}</b></div><span class="chip">${g.code}</span></div><div id="perr"></div>
+<section class="felt${myTurn||mine?' myturn':''}">${who(op)}${grid(op,false)}${lastLine}${res}${mid}${who(me)}${grid(me,true)}</section>
+${prompt?`<div class="pbar${myTurn||mine?' go':''}"><span>${prompt}</span>${pbtn}</div>`:''}
+${!over&&!ended?`<div class="row" style="justify-content:center;margin-top:18px"><button class="linkb" data-g="end">End game</button></div>`:''}`}
+main.addEventListener('click',e=>{
+  if(e.target.closest('[data-home]')){go('summary');return}
+  if(e.target.closest('[data-goplay]')){go('play');return}
+  const b=e.target.closest('[data-g]');if(!b||view!=='play')return;
+  const a=b.dataset.g,v=b.dataset.v;
+  if(a==='pickseat'||a==='pickholes'){if(a==='pickseat')PG.pick.seat=+v;else PG.pick.holes=+v;b.parentNode.querySelectorAll('.of').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(a==='create')return pCreate();
+  if(a==='join')return pJoin(v);
+  if(a==='joincode')return pJoin(($('#ocode')||{}).value);
+  if(a==='flip')return pAct('g_flip',{i:v});
+  if(a==='draw')return pAct('g_draw',{src:v});
+  if(a==='swap')return pAct('g_swap',{i:v});
+  if(a==='toss')return pAct('g_toss');
+  if(a==='reveal')return pAct('g_reveal',{i:v});
+  if(a==='next')return pAct('g_next');
+  if(a==='end'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to end the game for both players';return}return pAct('g_end')}
+  if(a==='forget'){pForget();renderPlay();pTick();return}
+  if(a==='viewround'){go(+v);return}
+  if(a==='invite'){const l=location.origin+location.pathname+'#play='+PG.code;
+    (navigator.share?navigator.share({title:'Six-Card Golf',text:'Join my Six-Card Golf game ('+PG.code+')',url:l}):navigator.clipboard.writeText(l).then(()=>setErr('')).then(()=>{b.textContent='Link copied ✓'})).catch(()=>{prompt('Copy this invite link:',l)});return}});
+main.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pc[data-g]')){e.preventDefault();e.target.click()}
+  if(e.key==='Enter'&&e.target.id==='ocode'){e.preventDefault();pJoin(e.target.value)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='play')pTick()});
+(function(){const h=new URLSearchParams(location.hash.slice(1)),c=h.get('play');if(!c)return;history.replaceState(null,'',location.pathname+location.search);
+  go('play');const code=c.toUpperCase();if(PG.code!==code)setTimeout(()=>pJoin(code),50)})();
 </script></body></html>
