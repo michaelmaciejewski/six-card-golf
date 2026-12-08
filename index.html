@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Six-Card Golf</title>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png">
+<link rel="icon" type="image/svg+xml" href="icon-v2.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f2f5f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09110d" media="(prefers-color-scheme: dark)">
@@ -191,8 +191,106 @@ tr.go{cursor:pointer}tr.go:hover td{background:var(--chip)}
 tr.tot td{font-weight:700;background:var(--chip)}tr.fin td{background:var(--acc);color:#fff}tr.fin .win,tr.fin .pen-tag{color:#fff}
 td.hn{padding-top:10px}td .sc{width:76px;padding:7px}
 .res{white-space:nowrap}
+</style>
+<style id="mm-glass">
+/* ===== MM brand refresh: Liquid Glass layer (additive; delete this block to undo) =====
+   Recipe from the MM brand kit (.mm-glass): translucent fill, blur + saturate, thin light border,
+   1px top highlight, 135° sheen, soft shadow. Brand mint (--app-golf) replaces the accent only. */
+:root{
+  --acc:#0E8F72;                                  /* --app-golf, Daylight */
+  --on-acc:#05070D;                               /* text on mint: brand midnight (white fails contrast) */
+  --acc-ink:color-mix(in srgb,#0E8F72 75%,#000);  /* mint for small text on light panels (≥4.5:1) */
+  --g-fill:rgba(255,255,255,.58);--g-fill-strong:rgba(255,255,255,.74);
+  --g-stroke:rgba(255,255,255,.85);--g-hl:rgba(255,255,255,.95);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(15,40,80,.06),0 18px 48px rgba(15,40,80,.10);
+  --g-shadow-sm:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(15,40,80,.08),0 6px 16px rgba(15,40,80,.08);
+  --g-sheen:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%),radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.10),transparent 60%);
+  --g-blur:blur(24px) saturate(180%);
+  --g-glow:radial-gradient(60% 50% at 12% 8%,rgba(15,122,69,.13),transparent 70%),radial-gradient(50% 45% at 88% 18%,rgba(200,150,26,.12),transparent 70%),radial-gradient(55% 50% at 60% 100%,rgba(15,122,69,.08),transparent 70%);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --acc:#3DF5C4;--on-acc:#05070D;--acc-ink:#3DF5C4;
+  --g-fill:rgba(255,255,255,.06);--g-fill-strong:rgba(255,255,255,.11);
+  --g-stroke:rgba(255,255,255,.14);--g-hl:rgba(255,255,255,.28);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.45);
+  --g-shadow-sm:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.35);
+  --g-glow:radial-gradient(60% 50% at 12% 8%,rgba(34,192,112,.14),transparent 70%),radial-gradient(50% 45% at 88% 18%,rgba(229,184,74,.09),transparent 70%),radial-gradient(55% 50% at 60% 100%,rgba(34,192,112,.08),transparent 70%)}}
+:root[data-theme="dark"]{
+  --acc:#3DF5C4;--on-acc:#05070D;--acc-ink:#3DF5C4;
+  --g-fill:rgba(255,255,255,.06);--g-fill-strong:rgba(255,255,255,.11);
+  --g-stroke:rgba(255,255,255,.14);--g-hl:rgba(255,255,255,.28);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.45);
+  --g-shadow-sm:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.35);
+  --g-glow:radial-gradient(60% 50% at 12% 8%,rgba(34,192,112,.14),transparent 70%),radial-gradient(50% 45% at 88% 18%,rgba(229,184,74,.09),transparent 70%),radial-gradient(55% 50% at 60% 100%,rgba(34,192,112,.08),transparent 70%)}
+
+/* glass needs something behind it: a faint glow in the app's own green and gold */
+body{background:var(--g-glow),var(--bg);background-attachment:fixed}
+
+/* panels, scorecard containers and dialogs */
+.card:not(.lead),.tw,.ob,.rule .rc,.lp,.sp,.lockb,.tile,.acts .go2,.pbar:not(.go){
+  background:var(--g-sheen),var(--g-fill);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border-color:var(--g-stroke);box-shadow:var(--g-shadow)}
+.pbar:not(.go){background:var(--g-sheen),var(--g-fill-strong)}
+.lockb{background:var(--g-sheen),var(--g-fill-strong)}
+/* coloured surfaces keep their colour; the glass sits on top */
+.card.lead,.acts .playb{background:var(--g-sheen),linear-gradient(145deg,#12905a,#08432a);box-shadow:var(--g-shadow)}
+.pbar.go{background:var(--g-sheen),#ffd54a;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 26px #0003}
+.felt{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),var(--sh)}
+.hres{background:var(--g-sheen),rgba(255,255,255,.08);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.25)}
+
+/* buttons */
+button:not(:where(.of,.btn,.linkb,.sync,.pen button,.sndb)){
+  background:var(--g-sheen),var(--g-fill);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border-color:var(--g-stroke);box-shadow:var(--g-shadow-sm)}
+button:not(:where(.of,.btn,.linkb,.sync,.pen button,.sndb)):hover:not(:disabled){background:var(--g-sheen),var(--g-fill-strong);border-color:var(--acc)}
+.sync,.pen,.sndb{background:var(--g-sheen),var(--g-fill);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-color:var(--g-stroke);box-shadow:var(--g-shadow-sm)}
+.btn{color:var(--on-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(5,7,13,.14)}
+.acts .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),var(--g-shadow)}
+.pen button{color:var(--on-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.hres .btn{background:var(--g-sheen),#ffd54a}
+.pbar.go .btn{background:#14231a;color:#fff}
+
+/* where the accent was text or a filled row */
+.hn,.gcode{color:var(--acc-ink)}
+tr.fin td,tr.fin .win,tr.fin .pen-tag{color:var(--on-acc)}
+.sc:focus{outline-color:var(--acc)}
+
+/* app icon in the header, in place of the ⛳ emoji */
+.brand-ic{width:28px;height:28px;border-radius:22.5%;flex:none;box-shadow:0 2px 6px rgba(5,7,13,.25)}
+
+
+/* ---- online game table (styling only) ---- */
+/* 1 branded card backs: icon midnight + mint edge + the icon's card-and-flag mark */
+.pc.back{background:radial-gradient(120% 90% at 30% 0%,#16213A,#05070D);border:2px solid #3DF5C4}
+.pc.back::after{content:"";width:58%;height:58%;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 8 60 72'%3E%3Crect x='31' y='16' width='38' height='56' rx='6' fill='none' stroke='%233DF5C4' stroke-width='5' stroke-opacity='0.35' transform='rotate%28-14 50 44%29'/%3E%3Crect x='31' y='16' width='38' height='56' rx='6' fill='%230B1020' stroke='%233DF5C4' stroke-width='5'/%3E%3Cpath d='M44 62 L44 28' stroke='%233DF5C4' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M44 28 L59 35 L44 42 Z' fill='%233DF5C4'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.95}
+/* 2 glass player plates; the gold ring still marks whose turn it is */
+.who{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.who.turn{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 2px #ffd54a}
+/* 3 recessed glass tray for deck and discard */
+.mid{max-width:212px;margin:2px 0 6px;padding:5px 9px 7px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 2px 10px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.08)}
+/* 4 last move as a small glass notice */
+.lastm:not(:empty){width:fit-content;max-width:320px;padding:2px 12px;margin:4px 0 2px;border-radius:99px;background:rgba(5,7,13,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);opacity:1}
+@media(max-width:600px){.pg.mine,.cs.mine{max-width:258px}}
+/* 5 glossy face-up cards (lower specificity, so tap/pair/highlight rings still win) */
+.pc:where(:not(.back,.ghost)){background:linear-gradient(160deg,#ffffff 0%,#fffdf7 45%,#f5efe0 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06),0 1px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.22)}
+.pc:where(:not(.back,.ghost))::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 34%);pointer-events:none}
+/* 6 clearer hole results, game code tile, open games as glass cards */
+.hs>div{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.hs b{font-size:38px;font-variant-numeric:tabular-nums}
+.gcode{background:var(--g-sheen),var(--g-fill-strong);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-stroke);box-shadow:var(--g-shadow);border-radius:22px;padding:16px 12px 16px 24px}
+.og,.og:first-child{border:1px solid var(--g-stroke);border-radius:14px;padding:10px 12px;margin-top:8px;background:var(--g-sheen),var(--g-fill);box-shadow:var(--g-shadow-sm)}
+.og:first-child{margin-top:0}
+
+/* fallbacks: no blur support, or the viewer asks for less transparency */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card:not(.lead),.tw,.ob,.rule .rc,.lp,.sp,.tile,.acts .go2,.pbar:not(.go),.sync,.pen,.sndb,button:not(:where(.of,.btn,.linkb,.sync,.pen button,.sndb)){background:var(--panel)}}
+@media (prefers-reduced-transparency:reduce){
+  .card:not(.lead),.tw,.ob,.rule .rc,.lp,.sp,.tile,.acts .go2,.pbar:not(.go),.sync,.pen,.sndb,button:not(:where(.of,.btn,.linkb,.sync,.pen button,.sndb)){background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hres{-webkit-backdrop-filter:none;backdrop-filter:none;background:#00000040}}
 </style></head><body>
-<div class="bar"><div><div class="brand">⛳ Six-Card Golf <i>♠♥♦♣</i></div>
+<div class="bar"><div><div class="brand"><img class="brand-ic" src="icon-v2.svg" alt="" width="28" height="28"> Six-Card Golf <i>♠♥♦♣</i></div>
 <div class="tr"><button id="sync" class="sync off" title="Google Sheet sync">Local only</button></div></div></div>
 <div class="wrap">
 <section id="sp" class="sp" hidden><div class="row"><h2 style="margin:0">☁️ Google Sheet sync</h2><button id="sx2" aria-label="Close">✕</button></div>
